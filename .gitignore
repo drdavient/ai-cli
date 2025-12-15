@@ -1,4 +1,16 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor noise
+.vscode/
+.idea/
+
 .ai/output/
 *.ai.md
 .env
 .env.*
+
+# Docker build artefacts (if exported)
+*.tar
+*.tar.gz
