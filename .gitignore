@@ -1,0 +1,4 @@
+.ai/output/
+*.ai.md
+.env
+.env.*
