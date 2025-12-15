@@ -3,8 +3,8 @@
 BASE_TAG := ai-base:1
 GEMINI_TAG := ai-gemini:1
 
-BASE_DIR := ai-cli/base
-GEMINI_DIR := ai-cli/gemini
+BASE_DIR := base
+GEMINI_DIR := gemini
 
 all: base gemini
 
