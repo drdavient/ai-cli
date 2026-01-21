@@ -1,0 +1,49 @@
+# Gemini CLI Docker Compose template
+#
+# This file is a TEMPLATE.
+# Copy it into a project-specific `.ai/compose.yml`.
+#
+# IMPORTANT:
+# - This compose file is intended to be run from the PROJECT ROOT using:
+#     docker compose -f .ai/compose.yml …
+# - Relative paths are resolved from where the command is run,
+#   NOT from where this file lives.
+
+services:
+  gemini:
+    image: ai-gemini:1
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    # Logical working directory inside the container.
+    # Note: this does not create or populate the directory.
+    working_dir: /workspace
+
+    # --- Authentication ---
+    # Create a local, gitignored env file in `.ai/`.
+    #
+    # env_file:
+    #   - .ai/.env.gemini
+
+    # --- Filesystem mounts ---
+    # Be explicit. Never mount $HOME.
+    # Paths below assume the command is run from the project root.
+    #
+    # volumes:
+    #   # Project source (read-only)
+    #   - .:/workspace/input:ro
+    #
+    #   # AI-generated output only (kept inside .ai/)
+    #   - ./.ai/output:/workspace/output:rw
+    #
+    #   # Optional cache (safe to delete)
+    #   - ./.ai/cache:/home/ai/.cache:rw
+
+    stdin_open: true
+    tty: true
